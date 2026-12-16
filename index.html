@@ -64,7 +64,7 @@
         </button>
 
         <a id="home-direct-call" class="direct-call-link" href="#" hidden>
-          <span aria-hidden="true">📞</span> <span id="home-direct-call-text">Gọi thẳng cho con cháu</span>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> <span id="home-direct-call-text">Gọi thẳng cho con cháu</span>
         </a>
 
         <p class="section-kicker">Hoặc kiểm tra nhanh chuyện vừa gặp</p>
@@ -245,9 +245,9 @@
           <h2 class="panel-heading">Tập nghe phòng lừa đảo</h2>
           <p class="panel-lead">Cháu chọn một tình huống bên dưới (hoặc chạm điện thoại vào 1 trong 8 thẻ nhựa) để cùng ông bà tập phản xạ trước ở nhà.</p>
 
-          <div class="group-tabs" id="card-group-tabs" role="tablist">
-            <button type="button" class="group-tab is-active" data-group="core">8 thẻ trong hộp</button>
-            <button type="button" class="group-tab" data-group="all">Tất cả (24)</button>
+          <div class="group-tabs" id="card-group-tabs" role="group" aria-label="Chọn nhóm thẻ">
+            <button type="button" class="group-tab is-active" data-group="core" aria-pressed="true">8 thẻ trong hộp</button>
+            <button type="button" class="group-tab" data-group="all" aria-pressed="false">Tất cả (24)</button>
             <button type="button" class="group-tab" data-group="red">Cơ quan nhà nước</button>
             <button type="button" class="group-tab" data-group="amber">Người thân</button>
             <button type="button" class="group-tab" data-group="green">Giao hàng, NH</button>
@@ -320,7 +320,7 @@
             </div>
 
             <div class="form-group" id="guard-group" hidden>
-              <label class="form-label" for="input-guard">Máy đã có số người thân. Để đổi, nhập 4 số cuối của số người thân 1 đang lưu</label>
+              <label class="form-label" for="input-guard">Máy đã có số người thân. Muốn đổi số hoặc đổi mật khẩu, nhập 4 số cuối của số người thân 1 đang lưu</label>
               <input type="tel" id="input-guard" class="large-input" inputmode="numeric" maxlength="4" placeholder="4 số cuối số cũ" autocomplete="off" />
               <p class="form-hint">Bước này giúp kẻ gian gọi điện không thể xúi ông bà vào đây đổi sang số của chúng.</p>
             </div>
@@ -331,7 +331,7 @@
 
         <div class="panel">
           <h2 class="panel-heading">Link nạp vào 10 thẻ NFC của mỗi bộ</h2>
-          <p class="panel-lead">Các link này <strong>giống nhau cho mọi bộ thẻ</strong> và không chứa số điện thoại hay mật khẩu, nên mất thẻ cũng không lộ thông tin gia đình. Nhóm có thể nạp sẵn hàng loạt trước khi đóng hộp. Mở ứng dụng <strong>NFC Tools</strong>, chọn <em>Write → Add a record → URL</em> rồi dán từng link:</p>
+          <p class="panel-lead">Các link này <strong>giống nhau cho mọi bộ thẻ</strong> và không chứa số điện thoại hay mật khẩu (chip và mã QR không mang thông tin gia đình). Nhóm có thể nạp sẵn hàng loạt trước khi đóng hộp, nạp xong thì khóa chip. Mở ứng dụng <strong>NFC Tools</strong>, chọn <em>Write → Add a record → URL</em> rồi dán từng link:</p>
 
           <p class="form-label">1. Link nạp cho 2 Thẻ Chạm (Thẻ dán cạnh ổ sạc và Thẻ bỏ ví):</p>
           <div class="nfc-url-box" id="generated-home-nfc-url"></div>
@@ -383,6 +383,7 @@
   <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="risk.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

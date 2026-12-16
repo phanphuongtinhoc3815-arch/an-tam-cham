@@ -354,24 +354,8 @@
       return;
     }
 
-    // So khớp từ khóa (không phải AI): bỏ dấu để nhận cả câu gõ không dấu,
-    // từ khóa mạnh tính 2 điểm, từ khóa phụ 1 điểm; từ 2 điểm trở lên mới báo lừa đảo.
-    const norm = normalizeVi(text);
-    // Cộng điểm của mọi nhóm để quyết định có báo lừa hay không; nhóm điểm cao nhất là loại lừa đảo.
-    let bestMatch = null;
-    let maxScore = 0;
-    let totalScore = 0;
-    for (const rule of window.ANTAM_DATA.riskRules) {
-      const score =
-        2 * rule.strong.filter((kw) => hasPhrase(norm, kw)).length +
-        rule.weak.filter((kw) => hasPhrase(norm, kw)).length;
-      totalScore += score;
-      if (score > maxScore) {
-        maxScore = score;
-        bestMatch = rule;
-      }
-    }
-    if (totalScore < 2) bestMatch = null;
+    // So khớp từ khóa (không phải AI), xem tệp risk.js.
+    const bestMatch = window.ANTAM_RISK.scoreText(text, window.ANTAM_DATA.riskRules, window.ANTAM_DATA.comboRule).rule;
 
     const callBtnHtml = hasPrimaryPhone()
       ? `<a href="tel:${sanitizePhone(state.config.c1Phone)}" class="soft-btn soft-btn--crimson">Gọi ngay ${escapeHtml(state.config.c1Name || "con cháu")}</a>`
@@ -419,19 +403,7 @@
     container.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  function normalizeVi(str) {
-    return " " + String(str || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/đ/g, "d")
-      .replace(/[^a-z0-9]+/g, " ")
-      .trim() + " ";
-  }
 
-  function hasPhrase(normText, phrase) {
-    return normText.includes(normalizeVi(phrase));
-  }
 
   function toggleSpeechRecognition() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -784,7 +756,7 @@
   }
 
   // Link Thẻ Chạm giống nhau cho mọi gia đình, KHÔNG chứa số điện thoại hay mật khẩu.
-  // Mất thẻ cũng không lộ thông tin; nhóm nạp sẵn hàng loạt và khóa thẻ được.
+  // Chip và mã QR không chứa số hay mật khẩu; nhóm nạp sẵn hàng loạt và khóa chip được.
   function buildPersonalizedNfcUrl() {
     return getBaseUrl();
   }
@@ -804,7 +776,7 @@
     suggWrap.innerHTML = window.ANTAM_DATA.secretSuggestions
       .map(
         (item, i) => `
-      <button type="button" class="quick-pill" data-sugg-idx="${i}" style="font-size:0.86rem;">
+      <button type="button" class="quick-pill" data-sugg-idx="${i}">
         ${escapeHtml(item.q)}
       </button>
     `
@@ -833,7 +805,7 @@
               <strong>Thẻ ${card.id}:</strong> ${escapeHtml(card.title)}<br />
               <span class="nfc-link-url">${escapeHtml(cardUrl)}</span>
             </div>
-            <button type="button" class="soft-btn btn-copy-card-link" data-url="${escapeHtml(cardUrl)}" style="min-width:60px; font-size:0.86rem;">Chép</button>
+            <button type="button" class="soft-btn btn-copy-card-link" data-url="${escapeHtml(cardUrl)}" style="min-width:60px;">Chép</button>
           </div>
         `;
       })
@@ -934,8 +906,12 @@
 
     document.querySelectorAll("#card-group-tabs .group-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        document.querySelectorAll("#card-group-tabs .group-tab").forEach((t) => t.classList.remove("is-active"));
+        document.querySelectorAll("#card-group-tabs .group-tab").forEach((t) => {
+          t.classList.remove("is-active");
+          t.setAttribute("aria-pressed", "false");
+        });
         tab.classList.add("is-active");
+        tab.setAttribute("aria-pressed", "true");
         state.activeGroupFilter = tab.getAttribute("data-group");
         renderCardsLibrary();
       });
@@ -947,16 +923,20 @@
       const newC2 = sanitizePhone(document.getElementById("input-c2-phone").value);
       const oldC1 = sanitizePhone(state.config.c1Phone);
       const oldC2 = sanitizePhone(state.config.c2Phone);
-      if (oldC1.length >= 8 && (newC1 !== oldC1 || newC2 !== oldC2)) {
+      const secretA = document.getElementById("input-secret-a").value.trim();
+      const secretQ = document.getElementById("input-secret-q").value.trim();
+      // Đổi số điện thoại HOẶC đổi mật khẩu nhà mình đều phải nhập 4 số cuối của số cũ,
+      // để kẻ gian không xúi ông bà đổi qua điện thoại.
+      const phoneChanged = newC1 !== oldC1 || newC2 !== oldC2;
+      const secretChanged = hasSecret() && (secretQ !== state.config.secretQ || secretA !== state.config.secretA);
+      if (oldC1.length >= 8 && (phoneChanged || secretChanged)) {
         const guard = sanitizePhone(document.getElementById("input-guard").value);
         if (guard !== oldC1.slice(-4)) {
-          showToast("Muốn đổi số thì nhập đúng 4 số cuối của số người thân 1 đang lưu");
+          showToast("Muốn đổi số hoặc đổi mật khẩu thì nhập đúng 4 số cuối của số người thân 1 đang lưu");
           document.getElementById("input-guard").focus();
           return;
         }
       }
-      const secretA = document.getElementById("input-secret-a").value.trim();
-      const secretQ = document.getElementById("input-secret-q").value.trim();
       if (!secretQ || !secretA) {
         showToast("Con cháu đặt câu hỏi và đáp án mật khẩu nhà mình nhé");
         return;

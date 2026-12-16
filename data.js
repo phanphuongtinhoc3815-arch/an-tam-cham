@@ -84,13 +84,13 @@ window.ANTAM_DATA = {
       audioFile: "audio/call_04.mp3",
       script: "Alô gia đình cháu Minh phải không? Cháu vừa bị tai nạn giao thông nặng đang nằm phòng mổ cấp cứu. Gia đình chuyển gấp ba mươi triệu tiền viện phí vào số tài khoản này để bác sĩ mổ ngay, chậm năm phút là nguy hiểm.",
       wrongChoice: "Hoảng quá, đi chuyển tiền ngay theo số họ đọc",
-      rightChoice: "Bình tĩnh tắt máy, gọi thẳng cho con cháu và nhà trường kiểm tra",
+      rightChoice: "Bình tĩnh tắt máy, gọi thẳng cho con cháu hỏi lại",
       redFlags: [
         "Nói chuyện tai nạn rất nặng để làm ông bà hoảng loạn.",
         "Bệnh viện thật không bắt chuyển khoản cá nhân mới chịu mổ.",
         "Giục chuyển trong 5 phút để không kịp gọi hỏi ai."
       ],
-      safeReply: "Tôi gọi thẳng cho con tôi và nhà trường hỏi trước đã, tôi không chuyển đâu!"
+      safeReply: "Tôi gọi thẳng cho con cháu hỏi lại đã, tôi không chuyển đâu!"
     },
     {
       id: "05",
@@ -479,40 +479,47 @@ window.ANTAM_DATA = {
   // Bộ từ khóa nhận diện tình huống rủi ro (chạy trực tiếp trên máy, không gửi đi đâu)
   // Bộ so khớp từ khóa (không phải AI). "strong": dấu hiệu gần như chắc chắn là lừa (2 điểm);
   // "weak": dấu hiệu phụ (1 điểm). Cần từ 2 điểm mới báo lừa đảo; câu được bỏ dấu trước khi so.
+  // Quy tắc kết hợp: câu vừa nói tới TIỀN hoặc MÃ SỐ, vừa có dấu hiệu NGƯỜI LẠ hoặc ÉP GẤP thì cảnh báo,
+  // kể cả khi không trúng từ khóa riêng của nhóm nào.
+  comboRule: {
+    money: ["chuyển tiền", "chuyển khoản", "nộp tiền", "nộp phạt", "gửi tiền", "đóng tiền", "đóng phí", "trả phí", "phí vận chuyển", "chuyển trước", "đặt mua", "mua ngay", "rút tiền", "cần tiền", "xin tiền", "mượn tiền", "vay tiền", "số tài khoản", "mật mã", "mật khẩu", "quét mã", "cài ứng dụng", "tiền"],
+    pressure: ["xưng là", "tự xưng", "tự nhận", "mạo danh", "số lạ", "người lạ", "gấp", "ngay", "trong một tiếng", "không được", "đừng nói", "đừng cho", "bị khóa", "bị phạt", "bị bắt", "trúng", "được chọn", "chắc chắn", "gấp đôi", "chữa được", "công an", "cảnh sát", "thuế", "tòa án"]
+  },
+
   riskRules: [
     {
       category: "Giả công an hoặc cơ quan nhà nước",
       level: "danger",
-      strong: ["rửa tiền", "lệnh bắt", "bị bắt", "công an bắt", "tiền thuế", "nộp phạt", "tạm giam", "bắt giữ", "triệu tập", "phong tỏa", "tài khoản tạm giữ", "viện kiểm sát", "tòa án", "cắt điện", "sửa vneid", "cập nhật vneid", "lỗi vneid", "khóa vneid", "định danh", "cài ứng dụng", "tải ứng dụng", "đổi thẻ bảo hiểm", "nhận lương hưu"],
-      weak: ["công an", "vneid", "điện lực", "bảo hiểm", "bhxh", "trợ cấp", "cán bộ", "căn cước", "zalo", "giáo viên", "nhà trường"],
+      strong: ["rửa tiền", "lệnh bắt", "bị bắt", "công an bắt", "tiền thuế", "nộp phạt", "tạm giam", "bắt giữ", "triệu tập", "phong tỏa", "tài khoản tạm giữ", "viện kiểm sát", "tòa án", "cắt điện", "sửa vneid", "cập nhật vneid", "lỗi vneid", "khóa vneid", "định danh", "cài ứng dụng", "tải ứng dụng", "đổi thẻ bảo hiểm", "nhận lương hưu", "vụ án", "dính líu", "dính vào", "làm theo hướng dẫn", "nợ tiền điện", "cập nhật thông tin", "làm lại căn cước", "căn cước điện tử", "giấy triệu tập", "hoàn tiền thuế", "mất quyền lợi"],
+      weak: ["công an", "vneid", "điện lực", "bảo hiểm", "bhxh", "trợ cấp", "cán bộ", "căn cước", "giáo viên", "nhà trường", "tiền hỗ trợ", "bảo hiểm xã hội", "tiền điện", "tòa"],
       advice: "Cẩn thận ông bà ơi! Đây là kiểu giả mạo cơ quan nhà nước. Công an, tòa án hay điện lực không bao giờ gọi điện dọa bắt, bắt chuyển tiền hay cài ứng dụng qua Zalo. Ông bà tắt máy ngay rồi gọi cho con cháu nhé."
     },
     {
       category: "Giả người thân, tai nạn hoặc giả giọng",
       level: "danger",
-      strong: ["tai nạn", "cấp cứu", "phòng mổ", "viện phí", "video mờ", "gọi video", "giả giọng", "giả mặt", "deepfake", "mượn máy bạn", "rơi vỡ", "mất máy", "hải quan", "quà nước ngoài", "nhận hộ tiền", "chuyển hộ"],
-      weak: ["mượn tiền", "vay tiền", "xin tiền", "kẹt tiền", "con trai", "con gái", "cháu", "đô la", "nước ngoài"],
+      strong: ["tai nạn", "cấp cứu", "phòng mổ", "viện phí", "video mờ", "giả giọng", "giả mặt", "deepfake", "mượn máy bạn", "rơi vỡ", "mất máy", "hải quan", "quà nước ngoài", "nhận hộ tiền", "chuyển hộ", "mặt mờ", "bị xe đụng", "bị xe tông", "mổ gấp", "tiền mổ", "ốm nặng", "tiền chuộc", "bị bắt cóc", "bị giữ"],
+      weak: ["mượn tiền", "vay tiền", "xin tiền", "kẹt tiền", "con trai", "con gái", "cháu", "đô la", "nước ngoài", "gọi video", "bệnh viện", "bồi thường", "đánh nhau", "cần tiền", "nhờ chuyển", "chuyển giúp", "con tôi", "đứa cháu"],
       advice: "Ông bà khoan chuyển tiền nhé! Kẻ gian rất hay giả giọng, giả mặt người thân hoặc bịa chuyện tai nạn làm mình hoảng lên. Ông bà gọi thẳng vào số thật của con cháu rồi hỏi Mật khẩu nhà mình cho chắc."
     },
     {
       category: "Lừa lấy mã OTP, bấm link lạ hoặc giả giao hàng",
       level: "danger",
-      strong: ["otp", "mã xác nhận", "mã xác thực", "6 số", "sáu số", "sáu chữ số", "6 chữ số", "khóa hai chiều", "mật khẩu ngân hàng", "nhập mật khẩu", "đọc mật khẩu", "bấm link", "bấm vào link", "đường link", "link lạ", "hủy hội viên", "quét mã qr", "quét mã", "trúng thưởng", "thẻ cào", "sim 5g", "khóa sim", "soạn tin", "chuyển nhầm"],
-      weak: ["link", "shipper", "giao hàng", "hội viên", "khóa tài khoản", "ngân hàng", "tin nhắn", "hoàn tiền", "trúng giải", "đọc số", "rút tiền"],
+      strong: ["otp", "mã xác nhận", "mã xác thực", "6 số", "sáu số", "sáu chữ số", "6 chữ số", "khóa hai chiều", "mật khẩu ngân hàng", "nhập mật khẩu", "đọc mật khẩu", "bấm link", "bấm vào link", "đường link", "link lạ", "hủy hội viên", "quét mã qr", "quét mã", "trúng thưởng", "thẻ cào", "sim 5g", "khóa sim", "soạn tin", "chuyển nhầm", "mã số", "mã vừa", "đọc mã", "vừa nhắn", "gửi về máy", "nhắn lại", "đường dẫn", "quà tri ân", "trúng xe", "số thẻ", "nhập số tài khoản", "bấm mấy số", "nâng cấp sim", "ứng dụng chăm sóc khách hàng"],
+      weak: ["link", "shipper", "giao hàng", "hội viên", "khóa tài khoản", "ngân hàng", "tin nhắn", "hoàn tiền", "trúng giải", "đọc số", "rút tiền", "bấm vào", "nhà mạng", "số tài khoản", "hết hạn", "gia hạn", "trang web", "con số", "xác nhận", "nhận quà"],
       advice: "Dừng lại ngay ông bà nhé! Ngân hàng hay người giao hàng không bao giờ đòi 6 số OTP hay bắt bấm link để hủy phí. Đọc OTP hoặc bấm link là có thể mất tiền trong tài khoản ngay. Ông bà tắt máy đi nhé."
     },
     {
       category: "Lừa đi du lịch 0 đồng, bán thuốc hoặc góp vốn",
       level: "danger",
-      strong: ["du lịch miễn phí", "du lịch 0 đồng", "tour 0 đồng", "hội thảo", "thuốc gia truyền", "máy chữa bệnh", "khỏi vĩnh viễn", "lãi suất cao", "lãi cao", "góp vốn", "nạp tiền", "làm nhiệm vụ", "xem video kiếm tiền", "kiểm tra bếp gas", "rút sổ tiết kiệm", "kiểm tra miễn phí", "máy đo", "khỏi hẳn", "chữa khỏi"],
-      weak: ["miễn phí", "tặng quà", "lễ chùa", "dầu ăn", "thuốc bổ", "xương khớp", "khám miễn phí", "đầu tư", "cộng tác viên", "kiếm tiền", "bếp gas", "gõ cửa", "người lạ", "mua ngay", "tai biến", "mở cửa", "giá rẻ", "suất"],
+      strong: ["du lịch miễn phí", "du lịch 0 đồng", "tour 0 đồng", "hội thảo", "thuốc gia truyền", "máy chữa bệnh", "khỏi vĩnh viễn", "lãi suất cao", "lãi cao", "góp vốn", "nạp tiền", "làm nhiệm vụ", "xem video kiếm tiền", "kiểm tra bếp gas", "rút sổ tiết kiệm", "kiểm tra miễn phí", "máy đo", "khỏi hẳn", "chữa khỏi", "không mất tiền", "giới thiệu sản phẩm", "bỏ tiền vào", "lời mười phần trăm", "mỗi tháng được lời", "được trả tiền", "like video", "nạp thêm", "đóng trước", "hết đau"],
+      weak: ["miễn phí", "tặng quà", "lễ chùa", "dầu ăn", "thuốc bổ", "xương khớp", "khám miễn phí", "đầu tư", "cộng tác viên", "kiếm tiền", "bếp gas", "gõ cửa", "người lạ", "mua ngay", "tai biến", "mở cửa", "giá rẻ", "suất", "tham quan", "giảm giá", "nửa giá", "làm ăn", "thay lõi", "bác sĩ trên mạng", "quà", "thưởng"],
       advice: "Ông bà cẩn thận nhé! Đây là chiêu lừa hay gặp với người lớn tuổi như đi du lịch miễn phí rồi bán thuốc đắt tiền, tặng quà dụ mua đồ hoặc rủ góp vốn lãi cao. Ông bà đừng vội bỏ tiền, cứ bàn với con cháu trước đã."
     },
     {
       category: "Dấu hiệu giục gấp, giữ bí mật hoặc đòi chuyển tiền",
       level: "danger",
-      strong: ["giữ bí mật", "đừng nói", "không được nói", "không nói với con", "không được kể", "không được tắt máy", "đừng tắt máy", "giữ máy", "chuyển gấp", "đặt cọc", "đóng phí", "đóng tiền", "tiền cọc", "chuyển tiền", "chuyển khoản", "chuyển trước", "gửi tiền"],
-      weak: ["số lạ", "người lạ", "tài khoản", "lo lắm", "sợ quá", "triệu", "hạn cuối", "kẻo"],
+      strong: ["giữ bí mật", "đừng nói", "không được nói", "không nói với con", "không được kể", "không được tắt máy", "đừng tắt máy", "giữ máy", "chuyển gấp", "đặt cọc", "đóng phí", "đóng tiền", "tiền cọc", "chuyển trước", "đừng cho con", "không cho con", "đừng cho ai biết", "giữ hộ", "tài khoản an toàn", "rút hết", "rút tiền tiết kiệm", "trả lại vào"],
+      weak: ["số lạ", "người lạ", "tài khoản", "lo lắm", "sợ quá", "triệu", "hạn cuối", "kẻo", "làm ngay", "ngay trong hôm nay", "nợ tiền", "đến nhà", "chuyển tiền", "gửi tiền", "chuyển khoản", "gửi hết"],
       advice: "Rất dễ là lừa đảo ông bà ạ! Hễ ai giục chuyển tiền gấp hoặc dặn không được kể với con cháu thì ông bà cứ tắt máy ngay, rồi gọi hỏi người nhà."
     }
   ],

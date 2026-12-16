@@ -1,7 +1,7 @@
 /* AN TÂM CHẠM - Lưu sẵn trang trên máy để mở được cả khi mất mạng
    (chạm thẻ lúc không có 4G vẫn thấy số con cháu và gọi được). */
-const CACHE = "antamcham-v4";
-const FILES = ["./", "./index.html", "./styles.css", "./data.js", "./app.js"];
+const CACHE = "antamcham-v5";
+const FILES = ["./", "./index.html", "./styles.css", "./data.js", "./risk.js", "./app.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
