@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Tâm Chạm – Gọi người nhà &amp; Kiểm tra lừa đảo cho Ông Bà</title>
+  <meta name="description" content="Trang hỗ trợ người cao tuổi kiểm tra nhanh cuộc gọi lạ, gọi con cháu một chạm và tập xử lý các tình huống lừa đảo thường gặp." />
+  <meta name="theme-color" content="#a61c1c" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a61c1c'/%3E%3Cpath d='M32 12l18 7v14c0 12-7.5 20.5-18 23-10.5-2.5-18-11-18-23V19l18-7z' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M24 33l6 6 11-12' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- THANH TRÊN CÙNG -->
+    <header class="top-bar">
+      <button type="button" class="brand-btn" id="btn-home-logo" aria-label="An Tâm Chạm Sổ tay tránh lừa đảo, về trang chính">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">An Tâm Chạm</span>
+          <span class="brand-sub">Sổ tay tránh lừa đảo</span>
+        </span>
+      </button>
+
+      <button type="button" class="font-toggle-btn" id="btn-font-toggle" aria-pressed="false" title="Đổi cỡ chữ to hơn cho dễ đọc">
+        <span class="font-toggle-glyph" aria-hidden="true">Aa</span>
+        <span id="font-toggle-label">Chữ to</span>
+      </button>
+    </header>
+
+    <main class="app-main">
+      <!-- =================================================================
+           1. TRANG CHÍNH
+           ================================================================= -->
+      <section id="view-home" class="view is-active" aria-label="Trang chính">
+        <div class="link-warning" id="link-warning" hidden role="alert">
+          <strong>Cẩn thận!</strong> Đường link ông bà vừa mở có chứa số điện thoại hoặc mật khẩu lạ. Trang đã bỏ qua, không thay đổi gì. Ông bà chỉ gọi số con cháu đã lưu sẵn, và hỏi lại con cháu xem ai gửi link này.
+        </div>
+
+        <div class="home-intro">
+          <h1 class="home-greeting" id="home-greeting-title">Chào Ông Bà</h1>
+          <p class="home-lead">Gặp cuộc gọi lạ hay tin nhắn thấy lo, cứ bình tĩnh kiểm tra ở đây nhé.</p>
+        </div>
+
+        <!-- Hành động chủ đạo duy nhất: Gọi người nhà -->
+        <button type="button" class="hero-call-card" id="btn-open-call">
+          <span class="hero-call-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </span>
+          <span class="hero-call-body">
+            <span class="hero-call-kicker">Cần kiểm tra gấp</span>
+            <span class="hero-call-title">Gọi người nhà ngay</span>
+            <span class="hero-call-sub" id="home-call-subtitle">Xem mật khẩu nhà mình và gọi lại số thật của con cháu</span>
+          </span>
+          <svg class="card-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <a id="home-direct-call" class="direct-call-link" href="#" hidden>
+          <span aria-hidden="true">📞</span> <span id="home-direct-call-text">Gọi thẳng cho con cháu</span>
+        </a>
+
+        <p class="section-kicker">Hoặc kiểm tra nhanh chuyện vừa gặp</p>
+
+        <div class="action-rows-stack">
+          <button type="button" class="action-row-card" id="btn-open-voice">
+            <span class="action-icon-well action-icon-well--ochre" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </span>
+            <span class="action-row-body">
+              <span class="action-row-title">Kể lại chuyện vừa gặp</span>
+              <span class="action-row-desc">Nói vào máy hoặc gõ vài chữ để nghe cảnh báo ngay</span>
+            </span>
+            <svg class="card-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <button type="button" class="action-row-card" id="btn-open-quiz">
+            <span class="action-icon-well action-icon-well--pine" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </span>
+            <span class="action-row-body">
+              <span class="action-row-title">Kiểm tra nhanh 3 câu hỏi</span>
+              <span class="action-row-desc">Chỉ cần chọn Có hoặc Không để biết có đáng ngờ không</span>
+            </span>
+            <svg class="card-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Care Card kiểu NHS: Ba điều cần nhớ -->
+        <div class="care-card" aria-label="Ba điều cần nhớ">
+          <h2 class="care-card-title">Ba điều cần nhớ trước khi làm theo ai</h2>
+          <ol class="care-rules">
+            <li>
+              <span class="care-rule-num" aria-hidden="true">1</span>
+              <span><strong>Không vội tin</strong> lời dọa công an, tòa án hay báo tin tai nạn.</span>
+            </li>
+            <li>
+              <span class="care-rule-num" aria-hidden="true">2</span>
+              <span><strong>Không bấm link lạ</strong> và không đọc 6 số OTP cho bất kỳ ai.</span>
+            </li>
+            <li>
+              <span class="care-rule-num" aria-hidden="true">3</span>
+              <span><strong>Không chuyển tiền</strong> khi chưa gọi xác minh với người nhà.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Lối vào nhanh bộ thẻ tập luyện -->
+        <button type="button" class="practice-entry" id="btn-home-cards-banner">
+          <div>
+            <span class="practice-entry-title">Cùng cháu tập nghe cuộc gọi giả lập</span>
+            <span class="practice-entry-sub">8 thẻ trong hộp và 16 tình huống đọc thêm</span>
+          </div>
+          <span class="practice-entry-right">
+            <span class="progress-pill" id="home-progress-pill">0 / 8 thẻ</span>
+            <svg class="card-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <p class="home-footnote">An Tâm Chạm · Cháu làm tặng Ông Bà</p>
+      </section>
+
+      <!-- =================================================================
+           2. GỌI NGƯỜI NHÀ & MẬT KHẨU GIA ĐÌNH
+           ================================================================= -->
+      <section id="view-call" class="view" aria-label="Gọi người nhà và mật khẩu gia đình">
+        <button type="button" class="back-btn" data-go="home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Về trang chính
+        </button>
+
+        <div class="panel">
+          <h2 class="panel-heading">Gọi xác minh với người nhà</h2>
+          <p class="panel-lead">Nếu có người xưng con cháu gọi video mờ hoặc hỏi mượn tiền gấp, ông bà bấm gọi lại số thật bên dưới rồi hỏi <strong>Mật khẩu nhà mình</strong>:</p>
+
+          <div class="password-card">
+            <span class="password-label">Mật khẩu bí mật của nhà mình</span>
+            <p class="password-question" id="display-secret-q">Chưa đặt câu hỏi mật khẩu</p>
+            <div class="password-answer-row">
+              <span class="password-answer-pill" id="display-secret-a">Đáp án: ••••••</span>
+              <div class="btn-group-inline">
+                <button type="button" class="soft-btn" id="btn-toggle-secret">Xem đáp án</button>
+                <button type="button" class="soft-btn" id="btn-speak-secret">Đọc câu hỏi</button>
+              </div>
+            </div>
+            <p class="privacy-note">Chỉ ông bà xem đáp án. Không đọc đáp án cho người đang gọi tới, người kia phải tự nói ra. Nếu đang bật loa ngoài, ông bà tắt loa trước nhé.</p>
+          </div>
+
+          <div id="contacts-container"></div>
+
+          <button type="button" class="soft-btn soft-btn--full" style="margin-top:6px;" data-go="setup">
+            Con cháu bấm vào đây để lưu số điện thoại và mật khẩu
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. KỂ LẠI CHUYỆN VỪA GẶP (GIỌNG NÓI)
+           ================================================================= -->
+      <section id="view-voice" class="view" aria-label="Kiểm tra nhanh bằng giọng nói">
+        <button type="button" class="back-btn" data-go="home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Về trang chính
+        </button>
+
+        <div class="panel">
+          <h2 class="panel-heading">Kể lại chuyện vừa gặp</h2>
+          <p class="panel-lead">Ông bà bấm nút micro rồi nói ngắn gọn chuyện vừa xảy ra, hoặc chọn ngay tình huống giống nhất ở bên dưới:</p>
+
+          <div class="mic-stage">
+            <button type="button" class="mic-btn" id="btn-mic-toggle" aria-label="Bấm để nói">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+              <span id="mic-btn-text">Bấm để nói</span>
+            </button>
+            <div class="mic-status" id="mic-status">Bấm vòng tròn màu cam rồi nói vào máy</div>
+            <p class="privacy-note">Khi bấm nói, trình duyệt có thể gửi giọng nói tới máy chủ của Google hoặc Apple để chuyển thành chữ. Trang An Tâm Chạm không lưu lại lời nói. Ông bà cũng có thể gõ chữ hoặc chọn tình huống bên dưới.</p>
+          </div>
+
+          <div class="voice-input-stack">
+            <textarea id="voice-text-input" class="large-input" rows="2" placeholder="Ví dụ: Có người xưng công an gọi bảo sửa VNeID..." aria-label="Nội dung cần kiểm tra" style="resize:vertical;"></textarea>
+            <button type="button" class="check-submit-btn" id="btn-voice-analyze">Kiểm tra ngay</button>
+          </div>
+
+          <div id="voice-result-container" aria-live="polite" style="margin-bottom:14px;"></div>
+
+          <p class="quick-prompts-label">Hoặc chọn nhanh chuyện ông bà đang gặp:</p>
+          <div class="quick-prompts" id="quick-prompts-wrap">
+            <button type="button" class="quick-pill" data-phrase="Có người xưng công an gọi bảo cập nhật VNeID và chuyển tiền">Giả công an, sửa VNeID</button>
+            <button type="button" class="quick-pill" data-phrase="Có người gọi báo con tôi bị tai nạn cấp cứu đòi chuyển tiền gấp">Báo con cháu tai nạn</button>
+            <button type="button" class="quick-pill" data-phrase="Shipper giao hàng thu tiền rồi gửi đường link hủy hội viên">Shipper gửi link lạ</button>
+            <button type="button" class="quick-pill" data-phrase="Có đoàn mời đi du lịch lễ chùa miễn phí tặng quà bán thuốc xương khớp">Du lịch 0 đồng, bán thuốc</button>
+            <button type="button" class="quick-pill" data-phrase="Ngân hàng gọi đòi đọc 6 số mã OTP để khóa giao dịch">Đòi đọc 6 số OTP</button>
+            <button type="button" class="quick-pill" data-phrase="Bên điện lực gọi dọa cắt điện sau 2 tiếng bắt chuyển khoản">Dọa cắt điện</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. KIỂM TRA NHANH 3 CÂU HỎI
+           ================================================================= -->
+      <section id="view-quiz" class="view" aria-label="Kiểm tra bằng 3 câu hỏi">
+        <button type="button" class="back-btn" data-go="home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Về trang chính
+        </button>
+
+        <div class="panel">
+          <h2 class="panel-heading">Kiểm tra nhanh 3 câu hỏi</h2>
+          <p class="panel-lead">Trả lời từng câu ngắn gọn bên dưới để xem chuyện vừa gặp có dấu hiệu lừa đảo không:</p>
+          <div id="quiz-body"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5. BỘ 8 THẺ TẬP & 16 TÌNH HUỐNG MỞ RỘNG
+           ================================================================= -->
+      <section id="view-cards" class="view" aria-label="Bộ thẻ tập phòng lừa đảo">
+        <div class="panel">
+          <h2 class="panel-heading">Tập nghe phòng lừa đảo</h2>
+          <p class="panel-lead">Cháu chọn một tình huống bên dưới (hoặc chạm điện thoại vào 1 trong 8 thẻ nhựa) để cùng ông bà tập phản xạ trước ở nhà.</p>
+
+          <div class="group-tabs" id="card-group-tabs" role="tablist">
+            <button type="button" class="group-tab is-active" data-group="core">8 thẻ trong hộp</button>
+            <button type="button" class="group-tab" data-group="all">Tất cả (24)</button>
+            <button type="button" class="group-tab" data-group="red">Cơ quan nhà nước</button>
+            <button type="button" class="group-tab" data-group="amber">Người thân</button>
+            <button type="button" class="group-tab" data-group="green">Giao hàng, NH</button>
+            <button type="button" class="group-tab" data-group="purple">Ngoài đời</button>
+          </div>
+
+          <div class="cards-grid" id="cards-list-container"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. MÀN HÌNH GIẢ LẬP CUỘC GỌI (?card=01..24)
+           ================================================================= -->
+      <section id="view-card-detail" class="view" aria-label="Tập nghe tình huống giả lập">
+        <button type="button" class="back-btn" id="btn-exit-sim">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Quay lại danh sách thẻ
+        </button>
+
+        <div class="sim-banner">Tình huống tập thử cùng con cháu — không phải cuộc gọi thật</div>
+
+        <div id="sim-stage-container"></div>
+      </section>
+
+      <!-- =================================================================
+           7. CÀI ĐẶT CHO CON CHÁU & NẠP LINK THẺ NFC
+           ================================================================= -->
+      <section id="view-setup" class="view" aria-label="Cài đặt cho con cháu">
+        <div class="panel">
+          <h2 class="panel-heading">Cài đặt số người nhà cho Ông Bà</h2>
+          <p class="panel-lead">Con cháu điền một lần duy nhất. Số điện thoại và mật khẩu chỉ lưu ngay trên máy này của ông bà, không gửi đi đâu khác, và không nạp vào thẻ.</p>
+          <p class="privacy-note"><strong>Quan trọng:</strong> mở trang này bằng đúng trình duyệt mà điện thoại ông bà dùng khi chạm thẻ (thường là Chrome trên Android, Safari trên iPhone), lưu cài đặt, rồi chọn <em>Thêm vào màn hình chính</em>. Nếu ông bà quét mã QR bằng Zalo, Zalo mở trình duyệt riêng nên sẽ không thấy số đã lưu; khi đó ông bà gọi số viết tay ở mặt sau thẻ dán cạnh ổ sạc.</p>
+
+          <form id="setup-form">
+            <div class="form-group">
+              <label class="form-label" for="input-elder-name">Cách gọi ở trang chính</label>
+              <input type="text" id="input-elder-name" class="large-input" placeholder="Ví dụ: Ông Nội, Bà Ngoại, Bố Mẹ" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-c1-name">Tên người thân ưu tiên 1 (Nút Đỏ)</label>
+              <input type="text" id="input-c1-name" class="large-input" placeholder="Ví dụ: Con trai Minh" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-c1-phone">Số điện thoại người thân 1</label>
+              <input type="tel" id="input-c1-phone" class="large-input" placeholder="Nhập số điện thoại thật" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-c2-name">Tên người thân 2 (dự phòng)</label>
+              <input type="text" id="input-c2-name" class="large-input" placeholder="Ví dụ: Con gái Lan" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-c2-phone">Số điện thoại dự phòng 2</label>
+              <input type="tel" id="input-c2-phone" class="large-input" placeholder="Bỏ trống nếu chỉ cần 1 số" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-secret-q">Câu hỏi mật khẩu nhà mình</label>
+              <input type="text" id="input-secret-q" class="large-input" placeholder="Câu chỉ người trong nhà biết" required />
+              <div class="quick-prompts" style="margin-top:8px; margin-bottom:0;" id="secret-suggestion-pills"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-secret-a">Đáp án đúng (chỉ người nhà biết)</label>
+              <input type="text" id="input-secret-a" class="large-input" placeholder="Con cháu tự nghĩ ra" required autocomplete="off" />
+              <p class="form-hint">Tránh điều có trên Facebook như tên cháu, quê quán, ngày sinh. Nên chọn một kỷ niệm hay biệt danh chỉ người trong nhà biết.</p>
+            </div>
+
+            <div class="form-group" id="guard-group" hidden>
+              <label class="form-label" for="input-guard">Máy đã có số người thân. Để đổi, nhập 4 số cuối của số người thân 1 đang lưu</label>
+              <input type="tel" id="input-guard" class="large-input" inputmode="numeric" maxlength="4" placeholder="4 số cuối số cũ" autocomplete="off" />
+              <p class="form-hint">Bước này giúp kẻ gian gọi điện không thể xúi ông bà vào đây đổi sang số của chúng.</p>
+            </div>
+
+            <button type="submit" class="primary-save-btn">Lưu cài đặt vào máy ông bà</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-heading">Link nạp vào 10 thẻ NFC của mỗi bộ</h2>
+          <p class="panel-lead">Các link này <strong>giống nhau cho mọi bộ thẻ</strong> và không chứa số điện thoại hay mật khẩu, nên mất thẻ cũng không lộ thông tin gia đình. Nhóm có thể nạp sẵn hàng loạt trước khi đóng hộp. Mở ứng dụng <strong>NFC Tools</strong>, chọn <em>Write → Add a record → URL</em> rồi dán từng link:</p>
+
+          <p class="form-label">1. Link nạp cho 2 Thẻ Chạm (Thẻ dán cạnh ổ sạc và Thẻ bỏ ví):</p>
+          <div class="nfc-url-box" id="generated-home-nfc-url"></div>
+          <div class="btn-group-inline" style="margin-bottom:16px; align-items:center;">
+            <button type="button" class="soft-btn" id="btn-copy-home-url">Sao chép link Thẻ Chạm</button>
+            <span class="form-hint" id="nfc-byte-count" style="margin-top:0;"></span>
+          </div>
+
+          <p class="form-label">2. Link nạp cho 8 thẻ tập trong hộp (Thẻ 01 đến Thẻ 08):</p>
+          <div class="nfc-link-list" id="generated-core-nfc-list"></div>
+
+          <details class="extra-details">
+            <summary>Xem thêm link cho 16 tình huống mở rộng (09 đến 24)</summary>
+            <div class="nfc-link-list" id="generated-extra-nfc-list" style="margin-top:8px;"></div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG (VÙNG NGÓN CÁI) -->
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <button type="button" class="bottom-tab" id="tab-home" data-tab="home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>Trang chính</span>
+      </button>
+
+      <button type="button" class="bottom-tab" id="tab-cards" data-tab="cards">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+          <line x1="7" y1="9" x2="17" y2="9"></line>
+          <line x1="7" y1="13.5" x2="13" y2="13.5"></line>
+        </svg>
+        <span>8 thẻ tập</span>
+      </button>
+
+      <button type="button" class="bottom-tab" id="tab-setup" data-tab="setup">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Cài đặt</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

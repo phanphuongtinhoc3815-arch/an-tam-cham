@@ -1,0 +1,1564 @@
+/* ==========================================================================
+   AN TÂM CHẠM — Giao diện sổ tay an toàn cho người cao tuổi
+   Tham chiếu nguyên tắc: GOV.UK (tỷ lệ chữ di động >=16px, tránh chữ in hoa),
+   NHS.UK (Care Card phân cấp rõ, Action Link dễ quét mắt),
+   iOS HIG & Anti-AI Design (vùng ngón cái, phân cấp 1 hành động chính,
+   bảng màu giấy ấm tự nhiên, 100% font hệ thống không vỡ dấu tiếng Việt).
+   ========================================================================== */
+
+:root {
+  /* Bảng màu giấy ấm & mực tự nhiên */
+  --bg-outer: #ece6da;
+  --bg-page: #f7f3eb;
+  --bg-surface: #ffffff;
+  --bg-soft: #f2ece0;
+  --bg-hover: #ebe3d3;
+
+  --border-subtle: #e3dac9;
+  --border-strong: #c8bca6;
+
+  --ink-main: #1b1815;
+  --ink-body: #3d3730;
+  --ink-muted: #665e54;
+
+  /* Đỏ son trầm (chỉ dùng cho nút gọi chính & cảnh báo nghiêm trọng) */
+  --crimson: #a61c1c;
+  --crimson-deep: #821313;
+  --crimson-soft: #fdf2f2;
+  --crimson-border: #efcaca;
+
+  /* Vàng đất ấm (kiểm tra giọng nói & mật khẩu nhà mình) */
+  --ochre: #b45309;
+  --ochre-deep: #8a3d06;
+  --ochre-soft: #fef6e7;
+  --ochre-border: #f0d3a1;
+
+  /* Xanh lá trầm (kiểm tra 3 câu & trạng thái an toàn) */
+  --pine: #166534;
+  --pine-deep: #104d27;
+  --pine-soft: #edf7f0;
+  --pine-border: #b6dec3;
+
+  /* Nhóm thẻ bổ sung */
+  --slate-blue: #1d5d8c;
+  --plum: #6d2875;
+
+  /* Đổ bóng nhẹ tự nhiên */
+  --shadow-card: 0 2px 10px rgba(38, 28, 16, 0.05), 0 1px 2px rgba(38, 28, 16, 0.04);
+  --shadow-hero: 0 10px 24px rgba(130, 19, 19, 0.22), 0 2px 6px rgba(130, 19, 19, 0.14);
+  --shadow-nav: 0 -4px 18px rgba(38, 28, 16, 0.07);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --nav-height: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+/* Chế độ chữ rất to cho mắt người cao tuổi */
+html.font-large {
+  font-size: 18.5px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink-main);
+  line-height: 1.52;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+a {
+  font-family: inherit;
+}
+
+/* Vòng focus rõ ràng cho trợ năng */
+:focus-visible {
+  outline: 3px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+/* Khung ứng dụng chính */
+.app-shell {
+  max-width: 500px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  body {
+    background-color: var(--bg-outer);
+    padding: 18px 16px;
+  }
+  .app-shell {
+    min-height: calc(100vh - 36px);
+    border-radius: 24px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 18px 44px rgba(34, 24, 14, 0.1);
+    overflow-x: clip;
+  }
+  .top-bar {
+    border-radius: 24px 24px 0 0;
+  }
+  .bottom-nav {
+    border-radius: 0 0 24px 24px;
+  }
+}
+
+/* ==========================================================================
+   THANH TRÊN CÙNG (GỌN, THOÁNG, CÓ NÚT CHỈNH CỠ CHỮ)
+   ========================================================================== */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: rgba(247, 243, 235, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink-main);
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--crimson);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(166, 28, 28, 0.22);
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--ink-main);
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.font-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-main);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.font-toggle-btn:hover {
+  background: var(--bg-soft);
+}
+
+.font-toggle-btn.is-large {
+  background: var(--ink-main);
+  color: #ffffff;
+  border-color: var(--ink-main);
+}
+
+.font-toggle-glyph {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Vùng nội dung chính (chừa khoảng cho thanh tab dưới cùng) */
+.app-main {
+  flex: 1;
+  padding: 16px 16px calc(var(--nav-height) + 28px);
+}
+
+.view {
+  display: none;
+}
+
+.view.is-active {
+  display: block;
+}
+
+/* ==========================================================================
+   MÀN HÌNH CHÍNH — PHÂN CẤP 1 HÀNH ĐỘNG CHÍNH + 2 THẺ HỖ TRỢ + CARE CARD
+   ========================================================================== */
+.home-intro {
+  margin-bottom: 16px;
+  padding: 2px 2px 0;
+}
+
+.home-greeting {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink-main);
+}
+
+.home-lead {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink-body);
+  line-height: 1.48;
+}
+
+/* Nút chủ đạo duy nhất: Gọi người nhà */
+.hero-call-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 18px;
+  margin-bottom: 14px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, #b82323 0%, #941616 100%);
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-hero);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.hero-call-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(130, 19, 19, 0.27);
+}
+
+.hero-call-card:active {
+  transform: translateY(1px);
+}
+
+.hero-call-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-call-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-call-kicker {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fde8e8;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+
+.hero-call-title {
+  display: block;
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+  margin-bottom: 3px;
+}
+
+.hero-call-sub {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.38;
+}
+
+.card-chevron {
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: transform 0.15s ease;
+}
+
+.hero-call-card:hover .card-chevron,
+.action-row-card:hover .card-chevron,
+.practice-entry:hover .card-chevron {
+  transform: translateX(2px);
+  opacity: 1;
+}
+
+/* Nhóm 2 thẻ hỗ trợ (kiểu NHS Action Card: nền trắng thanh lịch, tương phản cao) */
+.section-kicker {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 18px 0 8px 2px;
+}
+
+.action-rows-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.action-row-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-main);
+  transition: border-color 0.15s ease, transform 0.12s ease, background-color 0.15s ease;
+}
+
+.action-row-card:hover {
+  border-color: var(--border-strong);
+  background: #fffdf9;
+}
+
+.action-row-card:active {
+  transform: scale(0.99);
+}
+
+.action-icon-well {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.action-icon-well--ochre {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+  border: 1px solid var(--ochre-border);
+}
+
+.action-icon-well--pine {
+  background: var(--pine-soft);
+  color: var(--pine);
+  border: 1px solid var(--pine-border);
+}
+
+.action-row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.action-row-title {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--ink-main);
+  margin-bottom: 3px;
+}
+
+.action-row-desc {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  line-height: 1.38;
+}
+
+/* NHS Care Callout Card: Ba điều cần nhớ */
+.care-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--crimson);
+  border-radius: 4px var(--radius-md) var(--radius-md) 4px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.care-card-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--crimson-deep);
+}
+
+.care-rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.care-rules li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.96rem;
+  color: var(--ink-body);
+  line-height: 1.44;
+}
+
+.care-rule-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--crimson-soft);
+  color: var(--crimson-deep);
+  border: 1px solid var(--crimson-border);
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.care-rules strong {
+  color: var(--ink-main);
+  font-weight: 700;
+}
+
+/* Thẻ dẫn sang phần tập nghe cùng cháu */
+.practice-entry {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink-main);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.practice-entry:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+}
+
+.practice-entry-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.practice-entry-sub {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.practice-entry-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.progress-pill {
+  background: var(--bg-surface);
+  color: var(--pine-deep);
+  border: 1px solid var(--pine-border);
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.home-footnote {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  margin: 18px 0 4px;
+}
+
+/* ==========================================================================
+   THANH ĐIỀU HƯỚNG DƯỚI CÙNG (VÙNG NGÓN CÁI — iOS HIG)
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 500px;
+  height: var(--nav-height);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-nav);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+}
+
+@media (min-width: 640px) {
+  .bottom-nav {
+    position: sticky;
+    left: auto;
+    transform: none;
+    max-width: none;
+  }
+}
+
+.bottom-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.bottom-tab:hover {
+  color: var(--ink-main);
+  background: var(--bg-soft);
+}
+
+.bottom-tab.is-active {
+  color: var(--crimson);
+  background: var(--crimson-soft);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   THÀNH PHẦN CHUNG CHO CÁC MÀN HÌNH CON
+   ========================================================================== */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: background-color 0.15s ease;
+}
+
+.back-btn:hover {
+  background: var(--bg-soft);
+}
+
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.panel-heading {
+  margin: 0 0 6px;
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+  color: var(--ink-main);
+}
+
+.panel-lead {
+  margin: 0 0 18px;
+  font-size: 0.98rem;
+  color: var(--ink-body);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   MÀN HÌNH GỌI NGƯỜI NHÀ & MẬT KHẨU GIA ĐÌNH
+   ========================================================================== */
+.password-card {
+  background: var(--ochre-soft);
+  border: 1px solid var(--ochre-border);
+  border-left: 4px solid var(--ochre);
+  border-radius: 4px var(--radius-md) var(--radius-md) 4px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.password-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ochre-deep);
+  margin-bottom: 6px;
+}
+
+.password-question {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink-main);
+  margin: 0 0 12px;
+  line-height: 1.36;
+}
+
+.password-answer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.password-answer-pill {
+  background: #ffffff;
+  border: 1px dashed var(--ochre);
+  border-radius: var(--radius-sm);
+  padding: 9px 13px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.btn-group-inline {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.soft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-main);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.soft-btn:hover {
+  background: var(--bg-soft);
+}
+
+.soft-btn--crimson {
+  background: var(--crimson);
+  color: #ffffff;
+  border-color: var(--crimson);
+}
+
+.soft-btn--crimson:hover {
+  background: var(--crimson-deep);
+}
+
+.soft-btn--dark {
+  background: var(--ink-main);
+  color: #ffffff;
+  border-color: var(--ink-main);
+}
+
+.soft-btn--dark:hover {
+  background: #332e29;
+}
+
+.soft-btn--full {
+  width: 100%;
+}
+
+.call-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: #ffffff;
+  margin-bottom: 10px;
+  transition: transform 0.12s ease;
+}
+
+.call-card-link:active {
+  transform: scale(0.99);
+}
+
+.call-card-link--primary {
+  background: linear-gradient(155deg, #b82323 0%, #941616 100%);
+  box-shadow: var(--shadow-hero);
+}
+
+.call-card-link--secondary {
+  background: linear-gradient(155deg, #1b743d 0%, #14582d 100%);
+  box-shadow: 0 6px 16px rgba(22, 101, 52, 0.2);
+}
+
+.call-card-kicker {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.88;
+  margin-bottom: 2px;
+}
+
+.call-card-name {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.call-card-phone {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  opacity: 0.95;
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+}
+
+.call-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.empty-phone-notice {
+  background: var(--bg-soft);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 12px;
+  font-size: 0.98rem;
+  color: var(--ink-body);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   MÀN HÌNH KỂ CHUYỆN VỪA GẶP (GIỌNG NÓI + CHỌN NHANH)
+   ========================================================================== */
+.mic-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 0 18px;
+}
+
+.mic-btn {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  border: 4px solid var(--ochre-soft);
+  background: linear-gradient(160deg, #c6620f 0%, #9f4607 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 10px 24px rgba(180, 83, 9, 0.28);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.mic-btn:hover {
+  transform: scale(1.02);
+}
+
+.mic-btn:active {
+  transform: scale(0.97);
+}
+
+.mic-btn.is-listening {
+  background: linear-gradient(160deg, #c02424 0%, #941616 100%);
+  border-color: var(--crimson-soft);
+  box-shadow: 0 0 0 12px rgba(166, 28, 28, 0.16);
+}
+
+.mic-status {
+  margin-top: 12px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-body);
+}
+
+.voice-input-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.large-input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-main);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.large-input::placeholder {
+  color: #8a8175;
+}
+
+.large-input:focus {
+  outline: none;
+  border-color: var(--ochre);
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
+}
+
+.check-submit-btn {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--ink-main);
+  color: #ffffff;
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.check-submit-btn:hover {
+  background: #332e29;
+}
+
+.quick-prompts-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+}
+
+.quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.quick-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--ink-main);
+  font-size: 0.93rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.quick-pill:hover {
+  background: var(--bg-hover);
+  border-color: var(--ink-muted);
+}
+
+/* Hộp kết quả (NHS Callout style) */
+.result-alert {
+  border-radius: 4px var(--radius-md) var(--radius-md) 4px;
+  padding: 16px 18px;
+  margin-top: 14px;
+  border: 1px solid transparent;
+  border-left-width: 5px;
+}
+
+.result-alert--danger {
+  background: var(--crimson-soft);
+  border-color: var(--crimson-border);
+  border-left-color: var(--crimson);
+}
+
+.result-alert--warning {
+  background: var(--ochre-soft);
+  border-color: var(--ochre-border);
+  border-left-color: var(--ochre);
+}
+
+.result-alert--safe {
+  background: var(--pine-soft);
+  border-color: var(--pine-border);
+  border-left-color: var(--pine);
+}
+
+.result-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.result-alert--danger .result-badge { background: var(--crimson); }
+.result-alert--warning .result-badge { background: var(--ochre); }
+.result-alert--safe .result-badge { background: var(--pine); }
+
+.result-title {
+  margin: 0 0 6px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink-main);
+  line-height: 1.3;
+}
+
+.result-text {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-body);
+  line-height: 1.52;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   MÀN HÌNH KIỂM TRA 3 CÂU HỎI
+   ========================================================================== */
+.quiz-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.quiz-step-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--pine-deep);
+}
+
+.quiz-bars {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  max-width: 160px;
+}
+
+.quiz-bar-seg {
+  flex: 1;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--border-subtle);
+}
+
+.quiz-bar-seg.is-filled {
+  background: var(--pine);
+}
+
+.quiz-question-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px 18px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.44;
+  color: var(--ink-main);
+  margin-bottom: 18px;
+}
+
+.quiz-yn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.yn-btn {
+  padding: 18px 14px;
+  border: none;
+  border-radius: var(--radius-md);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: transform 0.12s ease;
+}
+
+.yn-btn:active {
+  transform: scale(0.98);
+}
+
+.yn-btn strong {
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.yn-btn span {
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+.yn-btn--yes {
+  background: linear-gradient(160deg, #b82323 0%, #941616 100%);
+  box-shadow: 0 6px 14px rgba(166, 28, 28, 0.22);
+}
+
+.yn-btn--no {
+  background: linear-gradient(160deg, #1b743d 0%, #14582d 100%);
+  box-shadow: 0 6px 14px rgba(22, 101, 52, 0.2);
+}
+
+/* ==========================================================================
+   MÀN HÌNH BỘ 8 THẺ TẬP & 16 TÌNH HUỐNG MỞ RỘNG
+   ========================================================================== */
+.group-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.group-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.group-tab.is-active {
+  background: var(--ink-main);
+  color: #ffffff;
+  border-color: var(--ink-main);
+}
+
+.cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.practice-card-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink-main);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.practice-card-item:hover {
+  border-color: var(--border-strong);
+  background: #fffdf9;
+}
+
+.card-num-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.cat-red { background: var(--crimson); }
+.cat-amber { background: var(--ochre); }
+.cat-green { background: var(--slate-blue); }
+.cat-purple { background: var(--plum); }
+
+.card-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-item-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-main);
+  line-height: 1.32;
+}
+
+.card-item-group {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.done-tag {
+  background: var(--pine-soft);
+  color: var(--pine-deep);
+  border: 1px solid var(--pine-border);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   MÀN HÌNH GIẢ LẬP CUỘC GỌI (TẬP NGHE THỬ)
+   ========================================================================== */
+.sim-banner {
+  background: var(--ochre-soft);
+  border: 1px solid var(--ochre-border);
+  color: var(--ochre-deep);
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.sim-call-card {
+  background: linear-gradient(170deg, #212731 0%, #151920 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 26px 18px 22px;
+  text-align: center;
+  margin-bottom: 14px;
+  box-shadow: 0 12px 28px rgba(21, 25, 32, 0.26);
+}
+
+.sim-caller-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(220, 38, 38, 0.22);
+  border: 2px solid rgba(248, 113, 113, 0.85);
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 10px rgba(220, 38, 38, 0.1);
+}
+
+.sim-caller-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fca5a5;
+  margin-bottom: 4px;
+}
+
+.sim-caller-name {
+  margin: 0 0 4px;
+  font-size: 1.36rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.sim-caller-phone {
+  margin: 0 0 16px;
+  font-size: 0.96rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.sim-prompt-note {
+  font-size: 0.94rem;
+  color: #fde68a;
+  margin: 0 0 18px;
+}
+
+.sim-script-bubble {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  text-align: left;
+  font-size: 1.06rem;
+  line-height: 1.54;
+  color: #fff8ed;
+  margin: 14px 0 16px;
+}
+
+.sim-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sim-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 14px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.sim-btn--answer { background: var(--pine); }
+.sim-btn--hangup { background: var(--crimson); }
+.sim-btn--full { grid-column: 1 / -1; background: #2c5f8a; }
+
+.choice-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--ink-main);
+  font-size: 1.02rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.44;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.choice-btn:hover {
+  border-color: var(--ink-main);
+  background: var(--bg-hover);
+}
+
+.red-flag-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.red-flag-list li {
+  background: var(--crimson-soft);
+  border-left: 4px solid var(--crimson);
+  padding: 12px 14px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-main);
+  line-height: 1.44;
+}
+
+.safe-script-box {
+  background: var(--pine-soft);
+  border: 1px solid var(--pine-border);
+  border-left: 4px solid var(--pine);
+  border-radius: 4px var(--radius-md) var(--radius-md) 4px;
+  padding: 15px 16px;
+  margin-bottom: 16px;
+}
+
+.safe-script-box strong {
+  display: block;
+  color: var(--pine-deep);
+  font-size: 0.88rem;
+  margin-bottom: 5px;
+}
+
+.safe-script-box p {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink-main);
+  line-height: 1.46;
+}
+
+/* ==========================================================================
+   MÀN HÌNH CÀI ĐẶT CHO CON CHÁU & NẠP LINK THẺ NFC
+   ========================================================================== */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-main);
+  margin-bottom: 6px;
+}
+
+.form-hint {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.primary-save-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--pine);
+  color: #ffffff;
+  font-size: 1.04rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(22, 101, 52, 0.2);
+  transition: background-color 0.14s ease;
+}
+
+.primary-save-btn:hover {
+  background: var(--pine-deep);
+}
+
+.nfc-url-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  word-break: break-all;
+  color: var(--ink-main);
+  margin: 8px 0 10px;
+}
+
+.nfc-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.nfc-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  background: var(--bg-soft);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.nfc-link-url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  word-break: break-all;
+}
+
+.extra-details {
+  margin-top: 12px;
+}
+
+.extra-details summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-body);
+  padding: 4px 0;
+}
+
+/* Thông báo nổi */
+.toast {
+  position: fixed;
+  bottom: calc(var(--nav-height) + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(90px);
+  opacity: 0;
+  background: var(--ink-main);
+  color: #ffffff;
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+  z-index: 999;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.toast.is-visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+@media (max-width: 380px) {
+  .hero-call-title {
+    font-size: 1.18rem;
+  }
+  .sim-btn-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Bổ sung bản sửa 12/2026 ===== */
+.direct-call-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  margin: -4px 0 18px;
+  padding: 12px 16px;
+  border-radius: var(--radius-pill);
+  border: 2px solid #a61c1c;
+  background: #fff;
+  color: #a61c1c;
+  font-size: 1.12rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.direct-call-link[hidden], .link-warning[hidden], #guard-group[hidden] { display: none; }
+.link-warning {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fdecea;
+  border: 2px solid #a61c1c;
+  color: #5c0f0f;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.privacy-note {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+[hidden] { display: none !important; }
+#view-setup .panel-lead + .privacy-note { margin-bottom: 18px; }

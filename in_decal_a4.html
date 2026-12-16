@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ File In Decal A4 Chuẩn 1:1 (84 × 52,5 mm) – AN TÂM CHẠM</title>
+<style>
+    /* ========================================================================
+       PRINT-EXACT A4 LAYOUT (210mm x 297mm) - DECAL SIZE: 84mm x 52.5mm
+       ======================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e2dc;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: #1c1917;
+    }
+
+    /* Screen-only control bar (hidden on print/PDF) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1c1917;
+      color: #faf6ee;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f5e6cc;
+    }
+
+    .toolbar input[type="text"],
+    .toolbar select {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1.5px solid #57534e;
+      background: #292524;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .toolbar input[type="text"] {
+      width: 270px;
+    }
+
+    .tb-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tb-btn--update {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .tb-btn--print {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .toolbar-note {
+      width: 100%;
+      text-align: center;
+      font-size: 12px;
+      color: #d6d3d1;
+    }
+
+    /* A4 Sheet container */
+    .sheets-wrap {
+      padding: 18px 0 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      position: relative;
+      padding: 10mm 17mm 8.5mm 17mm;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .a4-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .sheet-header {
+      position: absolute;
+      top: 3.4mm;
+      left: 17mm;
+      right: 17mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6.8pt;
+      font-weight: 700;
+      color: #78716c;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    /* 2 columns x 5 rows = 10 decals of exact 84mm x 52.5mm */
+    .decal-grid {
+      display: grid;
+      grid-template-columns: 84mm 84mm;
+      grid-template-rows: repeat(5, 52.5mm);
+      column-gap: 8mm;
+      row-gap: 4mm;
+    }
+
+    /* Individual Decal Wrapper with subtle cut guides */
+    .decal-slot {
+      width: 84mm;
+      height: 52.5mm;
+      position: relative;
+    }
+
+    /* Corner crop ticks for straight ruler cutting */
+    .decal-slot::before,
+    .decal-slot::after {
+      content: "";
+      position: absolute;
+      inset: -1.5mm;
+      pointer-events: none;
+    }
+
+    .decal-card {
+      width: 84mm;
+      height: 52.5mm;
+      border-radius: 3.5mm;
+      overflow: hidden;
+      position: relative;
+      border: 0.25mm dashed #b8b2a6;
+      background: #fffdf8;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ========================================================================
+       STYLE 1: EMERGENCY BRAKE CARDS (FIXED & KEYCHAIN/WALLET)
+       ======================================================================== */
+    .card-brake-front {
+      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+      color: #ffffff;
+      padding: 3.4mm 4mm 3mm;
+      justify-content: space-between;
+    }
+
+    .card-brake-front--wallet {
+      background: linear-gradient(135deg, #9a3412 0%, #7c2d12 100%);
+    }
+
+    .brake-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2mm;
+    }
+
+    .brake-brand {
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+    }
+
+    .brake-shield {
+      width: 6.2mm;
+      height: 6.2mm;
+      border-radius: 1.5mm;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brake-brand-title {
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .brake-tag {
+      font-size: 6.5pt;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.8mm 2mm;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .punch-hole-mark {
+      position: absolute;
+      top: 3mm;
+      left: 3.2mm;
+      width: 4.5mm;
+      height: 4.5mm;
+      border-radius: 50%;
+      border: 0.4mm dashed rgba(255, 255, 255, 0.78);
+      background: rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.2pt;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 700;
+    }
+
+    .brake-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      margin: 1mm 0;
+    }
+
+    .brake-cta {
+      flex: 1;
+    }
+
+    .brake-cta-big {
+      font-size: 11.5pt;
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0 0 1.4mm;
+      letter-spacing: -0.01em;
+    }
+
+    .brake-cta-sub {
+      font-size: 7.2pt;
+      font-weight: 600;
+      color: #fee2e2;
+      margin: 0;
+      line-height: 1.32;
+    }
+
+    .qr-box {
+      width: 17.5mm;
+      height: 17.5mm;
+      background: #ffffff;
+      border-radius: 2mm;
+      padding: 1mm;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1mm 2.5mm rgba(0, 0, 0, 0.18);
+    }
+
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brake-footer {
+      background: rgba(0, 0, 0, 0.24);
+      border-radius: 2mm;
+      padding: 1.5mm 2.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 6.1pt;
+      font-weight: 700;
+      color: #fef3c7;
+      white-space: nowrap;
+    }
+
+    /* Emergency Brake Back */
+    .card-brake-back {
+      background: #fffcf5;
+      color: #1c1917;
+      padding: 3.2mm 4mm;
+      justify-content: space-between;
+    }
+
+    .brake-back-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0.45mm solid #d6ccb8;
+      padding-bottom: 1.4mm;
+      margin-bottom: 1.4mm;
+    }
+
+    .brake-back-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #b91c1c;
+      margin: 0;
+    }
+
+    .brake-back-sub {
+      font-size: 6.4pt;
+      font-weight: 700;
+      color: #78716c;
+    }
+
+    .brake-steps {
+      margin: 0;
+      padding-left: 4.2mm;
+      font-size: 7.4pt;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #292524;
+    }
+
+    .brake-steps li {
+      margin-bottom: 0.8mm;
+    }
+
+    .write-lines {
+      background: #f5efe4;
+      border: 0.35mm solid #d6ccb8;
+      border-radius: 2mm;
+      padding: 1.8mm 2.6mm;
+      font-size: 7pt;
+      font-weight: 700;
+      color: #44403c;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+    }
+
+    .write-line-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5mm;
+    }
+
+    .dotted-blank {
+      flex: 1;
+      border-bottom: 0.35mm dotted #78716c;
+      height: 3.2mm;
+    }
+
+    /* ========================================================================
+       STYLE 2: VACCINE CARDS (FRONT & BACK - 84mm x 52.5mm)
+       ======================================================================== */
+    .vc-front {
+      background: #fffdf8;
+      justify-content: space-between;
+    }
+
+    .vc-ribbon {
+      padding: 2.2mm 3.6mm;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grp-red { background: #b91c1c; }
+    .grp-amber { background: #c25e00; }
+    .grp-green { background: #1d5d8c; }
+    .grp-purple { background: #6b21a8; }
+
+    .vc-ribbon-group {
+      font-size: 6.8pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .vc-ribbon-num {
+      font-size: 8.5pt;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 0.5mm 2.2mm;
+      border-radius: 99px;
+    }
+
+    .vc-front-body {
+      flex: 1;
+      padding: 2.6mm 3.6mm 2.8mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+    }
+
+    .vc-front-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .vc-front-title {
+      margin: 0;
+      font-size: 10.6pt;
+      font-weight: 700;
+      line-height: 1.24;
+      color: #1c1917;
+      letter-spacing: -0.01em;
+    }
+
+    .vc-nfc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.4mm;
+      align-self: flex-start;
+      background: #f3ece0;
+      border: 0.3mm solid #d6ccb8;
+      border-radius: 99px;
+      padding: 1mm 2.4mm;
+      font-size: 6.8pt;
+      font-weight: 700;
+      color: #44403c;
+    }
+
+    .vc-qr-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8mm;
+      flex-shrink: 0;
+    }
+
+    .vc-qr-wrap {
+      width: 19mm;
+      height: 19mm;
+      background: #ffffff;
+      border: 0.35mm solid #d6ccb8;
+      border-radius: 1.8mm;
+      padding: 1mm;
+    }
+
+    .vc-qr-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .vc-qr-cap {
+      font-size: 5.8pt;
+      font-weight: 700;
+      color: #78716c;
+    }
+
+    /* Vaccine Card Back */
+    .vc-back {
+      background: #fffdf8;
+      padding: 2.6mm 3.4mm 2.6mm;
+      justify-content: space-between;
+    }
+
+    .vc-back-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0.35mm solid #e5dccb;
+      padding-bottom: 1.2mm;
+      margin-bottom: 1.2mm;
+    }
+
+    .vc-back-label {
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .vc-back-id {
+      font-size: 7pt;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 0.4mm 2mm;
+      border-radius: 99px;
+    }
+
+    .vc-flags {
+      margin: 0;
+      padding-left: 3.6mm;
+      font-size: 7.1pt;
+      font-weight: 600;
+      line-height: 1.32;
+      color: #292524;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.8mm;
+    }
+
+    .vc-reply-box {
+      background: #eaf7ee;
+      border: 0.4mm solid #167a3a;
+      border-radius: 1.8mm;
+      padding: 1.5mm 2.2mm;
+      margin-top: 1.2mm;
+    }
+
+    .vc-reply-tag {
+      font-size: 6pt;
+      font-weight: 700;
+      color: #0f5c2b;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.3mm;
+    }
+
+    .vc-reply-text {
+      margin: 0;
+      font-size: 7.2pt;
+      font-weight: 700;
+      color: #14532d;
+      line-height: 1.25;
+    }
+
+    /* ========================================================================
+       INSERT SHEET (PAPER A4 - NOT STICKER): GUIDE A5 + PASSWORD CARD A6 + BOX SLEEVES
+       ======================================================================== */
+    .insert-page {
+      padding: 10mm 12mm;
+      display: flex;
+      flex-direction: column;
+      gap: 6mm;
+    }
+
+    .guide-a5 {
+      border: 0.4mm dashed #a8a29e;
+      border-radius: 4mm;
+      padding: 6mm 7mm;
+      background: #fffcf6;
+      height: 132mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0.6mm solid #b91c1c;
+      padding-bottom: 3mm;
+    }
+
+    .guide-head h2 {
+      margin: 0;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #991b1b;
+    }
+
+    .guide-head p {
+      margin: 1mm 0 0;
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #57534e;
+    }
+
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4.5mm;
+      margin: 3mm 0;
+      flex: 1;
+    }
+
+    .guide-step-box {
+      background: #ffffff;
+      border: 0.4mm solid #e2d8c5;
+      border-radius: 3mm;
+      padding: 4.5mm 4mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 8mm;
+      height: 8mm;
+      border-radius: 50%;
+      background: #b91c1c;
+      color: #ffffff;
+      font-size: 10.5pt;
+      font-weight: 700;
+    }
+
+    .guide-step-box h3 {
+      margin: 0.8mm 0 0;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #1c1917;
+      line-height: 1.25;
+    }
+
+    .guide-step-box p {
+      margin: 0;
+      font-size: 9.2pt;
+      line-height: 1.48;
+      color: #44403c;
+      font-weight: 500;
+    }
+
+    .guide-foot {
+      background: #f5efe4;
+      border-radius: 2.5mm;
+      padding: 2.8mm 4mm;
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: #44403c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4mm;
+    }
+
+    .bottom-inserts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      flex: 1;
+    }
+
+    .secret-card-a6 {
+      border: 0.6mm solid #c96a08;
+      border-radius: 4mm;
+      background: #fffaf0;
+      padding: 5mm 5.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .secret-card-a6 h3 {
+      margin: 0 0 1mm;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #9e5104;
+    }
+
+    .secret-card-a6 .sub {
+      margin: 0 0 3mm;
+      font-size: 7.8pt;
+      color: #57534e;
+      font-weight: 600;
+    }
+
+    .secret-field {
+      margin-bottom: 3.5mm;
+    }
+
+    .secret-field span {
+      display: block;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #292524;
+      margin-bottom: 2.5mm;
+    }
+
+    .secret-field .line {
+      border-bottom: 0.45mm dashed #a8a29e;
+      height: 5.5mm;
+    }
+
+    .box-sleeves-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+
+    .box-sleeve {
+      flex: 1;
+      border: 0.35mm dashed #a8a29e;
+      border-radius: 3mm;
+      background: linear-gradient(135deg, #b91c1c 0%, #881313 100%);
+      color: #ffffff;
+      padding: 4.5mm 5.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .box-sleeve-border {
+      position: absolute;
+      inset: 2mm;
+      border: 0.35mm solid rgba(254, 243, 199, 0.55);
+      border-radius: 2mm;
+      pointer-events: none;
+    }
+
+    .box-sleeve h4 {
+      margin: 0 0 1.2mm;
+      font-size: 15pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fef3c7;
+    }
+
+    .box-sleeve p {
+      margin: 0;
+      font-size: 8.6pt;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .box-sleeve small {
+      margin-top: 2mm;
+      font-size: 7pt;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* PRINT MEDIA RULES */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheets-wrap {
+        padding: 0;
+        gap: 0;
+      }
+      .a4-page {
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- CONTROL BAR (SCREEN ONLY) -->
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <label for="base-url-input">Link WebApp thật của bạn:</label>
+      <input type="text" id="base-url-input" value="https://antamcham.netlify.app/" placeholder="https://ten-web-cua-ban.netlify.app/" />
+    </div>
+    <div class="toolbar-group">
+      <label for="pack-mode">Số lượng thẻ in:</label>
+      <select id="pack-mode">
+        <option value="8" selected>Bộ tiêu chuẩn 10 thẻ (2 thẻ chạm + 8 thẻ tập 01–08) • 2 tờ decal/bộ</option>
+        <option value="24">Bộ mở rộng 26 thẻ (2 thẻ chạm + 24 thẻ tập)</option>
+      </select>
+    </div>
+    <div class="toolbar-group">
+      <button type="button" class="tb-btn tb-btn--update" id="btn-rebuild">Cập nhật Mã QR</button>
+      <button type="button" class="tb-btn tb-btn--print" id="btn-print">In / Xuất file PDF khổ A4</button>
+    </div>
+    <div class="toolbar-note">
+      Khi bấm In: chọn <strong>Khổ giấy A4</strong> · <strong>Tỷ lệ (Scale): 100%</strong> · <strong>Lề (Margins): Không có (None)</strong> · Bật <strong>Đồ họa nền (Background graphics)</strong>. Mỗi tem đúng <strong>84 × 52,5 mm</strong>.
+    </div>
+  </div>
+
+  <!-- PRINTABLE A4 PAGES CONTAINER -->
+  <div class="sheets-wrap" id="sheets-wrap"></div>
+
+  <script src="qr_mini.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const SHIELD_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>`;
+      const NFC_WAVE_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"></path><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"></path><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"></path><path d="M16.37 2a20.16 20.16 0 0 1 0 20"></path></svg>`;
+
+      function esc(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function normalizeBase(url) {
+        let u = (url || "").trim();
+        if (!u) u = "https://antamcham.netlify.app/";
+        if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+        if (!u.endsWith("/")) u += "/";
+        return u;
+      }
+
+      function renderBrakeFixedFront(baseUrl) {
+        const qr = window.QR_MINI.toSvg(baseUrl, 2);
+        return `
+          <div class="decal-slot">
+            <div class="decal-card card-brake-front">
+              <div class="brake-top">
+                <div class="brake-brand">
+                  <span class="brake-shield">${SHIELD_SVG}</span>
+                  <span class="brake-brand-title">AN TÂM CHẠM</span>
+                </div>
+                <span class="brake-tag">DÁN CẠNH Ổ SẠC / BÀN TRÀ</span>
+              </div>
+              <div class="brake-mid">
+                <div class="brake-cta">
+                  <p class="brake-cta-big">GẶP CHUYỆN LẠ?<br/>CHẠM ĐIỆN THOẠI VÀO ĐÂY</p>
+                  <p class="brake-cta-sub">Gọi ngay con cháu • Kể nhanh bằng giọng nói để kiểm tra</p>
+                </div>
+                <div class="qr-box">${qr}</div>
+              </div>
+              <div class="brake-footer">
+                <span>3 KHÔNG:</span>
+                <span>Không vội tin</span>
+                <span>•</span>
+                <span>Không đọc OTP</span>
+                <span>•</span>
+                <span>Không chuyển tiền</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBrakeFixedBack() {
+        return `
+          <div class="decal-slot">
+            <div class="decal-card card-brake-back">
+              <div class="brake-back-head">
+                <p class="brake-back-title">NHỚ 3 VIỆC TRƯỚC KHI CHUYỂN TIỀN</p>
+                <span class="brake-back-sub">Mặt sau Thẻ Cố Định</span>
+              </div>
+              <ol class="brake-steps">
+                <li><strong>Tắt máy người lạ</strong> cho bình tĩnh, đừng sợ lời dọa.</li>
+                <li><strong>Chạm điện thoại</strong> vào mặt trước để gọi ngay cho con cháu.</li>
+                <li>Thấy video hay giọng con cháu mượn tiền, hỏi ngay <strong>Mật khẩu nhà mình</strong>.</li>
+              </ol>
+              <div class="write-lines">
+                <div class="write-line-row"><span>Số ĐT Con/Cháu 1:</span><span class="dotted-blank"></span></div>
+                <div class="write-line-row"><span>Số ĐT Dự phòng 2:</span><span class="dotted-blank"></span></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBrakeWalletFront(baseUrl) {
+        const qr = window.QR_MINI.toSvg(baseUrl, 2);
+        return `
+          <div class="decal-slot">
+            <div class="decal-card card-brake-front card-brake-front--wallet">
+              <div class="punch-hole-mark" title="Vị trí bấm lỗ móc khóa">LỖ</div>
+              <div class="brake-top" style="padding-left:6.5mm;">
+                <div class="brake-brand">
+                  <span class="brake-brand-title">AN TÂM CHẠM</span>
+                </div>
+                <span class="brake-tag">THẺ BỎ VÍ / MÓC KHÓA</span>
+              </div>
+              <div class="brake-mid">
+                <div class="brake-cta">
+                  <p class="brake-cta-big">RA ĐƯỜNG GẶP LẠ<br/>CHẠM KIỂM TRA NGAY</p>
+                  <p class="brake-cta-sub">Tránh bẫy du lịch 0đ, tặng quà bán thuốc, giả người quen</p>
+                </div>
+                <div class="qr-box">${qr}</div>
+              </div>
+              <div class="brake-footer">
+                <span>Đừng vội tin người lạ · Chạm thẻ gọi con cháu trước!</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBrakeWalletBack() {
+        return `
+          <div class="decal-slot">
+            <div class="decal-card card-brake-back">
+              <div class="brake-back-head">
+                <p class="brake-back-title">THẺ LIÊN HỆ KHI RA NGOÀI</p>
+                <span class="brake-back-sub">Bỏ ví / Móc chìa khóa</span>
+              </div>
+              <div class="write-lines" style="flex:1; justify-content:center; gap:2.4mm;">
+                <div class="write-line-row"><span>Gọi gấp cho:</span><span class="dotted-blank"></span></div>
+                <div class="write-line-row"><span>Số điện thoại:</span><span class="dotted-blank"></span></div>
+                <div style="font-size:6.2pt; color:#78716c; line-height:1.35;">Chỉ ghi số con cháu nếu gia đình đồng ý.<br>Không ghi tên, địa chỉ nhà ông bà lên thẻ.</div>
+              </div>
+              <div style="font-size:6.4pt; font-weight:700; color:#78716c; text-align:center; margin-top:1mm;">
+                Quét mã hoặc chạm mặt trước để gọi con cháu &amp; kiểm tra lừa đảo
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPracticeFront(card, baseUrl) {
+        const cardUrl = `${baseUrl}?card=${card.id}`;
+        const qr = window.QR_MINI.toSvg(cardUrl, 2);
+        return `
+          <div class="decal-slot">
+            <div class="decal-card vc-front">
+              <div class="vc-ribbon grp-${card.group}">
+                <span class="vc-ribbon-group">${esc(card.groupName)}</span>
+                <span class="vc-ribbon-num">THẺ ${card.id}</span>
+              </div>
+              <div class="vc-front-body">
+                <div class="vc-front-left">
+                  <p class="vc-front-title">${esc(card.title)}</p>
+                  <span class="vc-nfc-pill">${NFC_WAVE_SVG} Chạm điện thoại nghe thử</span>
+                </div>
+                <div class="vc-qr-col">
+                  <div class="vc-qr-wrap">${qr}</div>
+                  <span class="vc-qr-cap">Hoặc quét QR</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPracticeBack(card) {
+        return `
+          <div class="decal-slot">
+            <div class="decal-card vc-back">
+              <div class="vc-back-top">
+                <span class="vc-back-label">3 ĐIỂM ĐÁNG NGỜ</span>
+                <span class="vc-back-id grp-${card.group}">MẶT SAU ${card.id}</span>
+              </div>
+              <ul class="vc-flags">
+                ${card.redFlags.map((f) => `<li>${esc(f)}</li>`).join("")}
+              </ul>
+              <div class="vc-reply-box">
+                <span class="vc-reply-tag">Nói thẳng câu này rồi tắt máy:</span>
+                <p class="vc-reply-text">“${esc(card.safeReply)}”</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderInsertPage(baseUrl, cardCount) {
+        const setupQr = window.QR_MINI.toSvg(`${baseUrl}?mode=setup`, 2);
+        return `
+          <section class="a4-page insert-page">
+            <div class="sheet-header" style="left:12mm; right:12mm;">
+              <span>ẤN PHẨM KÈM HỘP (IN GIẤY CỨNG COUCHE / IVORY 250GSM – KHÔNG IN DECAL DÍNH)</span>
+              <span>Cắt rời theo nét đứt</span>
+            </div>
+
+            <div class="guide-a5" style="margin-top:2mm;">
+              <div class="guide-head">
+                <div>
+                  <h2>AN TÂM CHẠM – Con cháu cài giúp ông bà trong 1 phút</h2>
+                  <p>Mỗi bộ gồm 2 thẻ chạm nhanh và ${cardCount} thẻ tập nghe thử cuộc gọi lừa đảo</p>
+                </div>
+                <div class="vc-qr-wrap" style="width:16mm; height:16mm;">${setupQr}</div>
+              </div>
+
+              <div class="guide-steps">
+                <div class="guide-step-box">
+                  <span class="step-badge">1</span>
+                  <h3>Đặt 2 thẻ đúng chỗ</h3>
+                  <p>Dán <strong>Thẻ Cố Định</strong> ngay cạnh ổ cắm sạc điện thoại hoặc tường bàn trà. Còn <strong>Thẻ Bỏ Ví</strong> gắn vào chùm chìa khóa hay bỏ ngăn ngoài ví ông bà.</p>
+                </div>
+                <div class="guide-step-box">
+                  <span class="step-badge">2</span>
+                  <h3>Lưu số nhà mình</h3>
+                  <p>Chạm điện thoại ông bà vào thẻ (hoặc quét mã QR trên góc phải), vào <strong>Cài đặt</strong>, nhập số điện thoại của con cháu và tự đặt 1 câu <strong>Mật khẩu nhà mình</strong>, rồi chọn <strong>Thêm vào màn hình chính</strong>. Thẻ không chứa số hay mật khẩu nên mất thẻ cũng không lộ thông tin.</p>
+                </div>
+                <div class="guide-step-box">
+                  <span class="step-badge">3</span>
+                  <h3>Ngồi tập nghe cùng ông bà</h3>
+                  <p>Cuối tuần rút 2 đến 3 thẻ tập, chạm điện thoại cho máy đổ chuông giả lập như kẻ gian gọi thật. Tập nghe quen rồi, sau gặp thật ông bà không bị cuống nữa.</p>
+                </div>
+              </div>
+
+              <div class="guide-foot">
+                <span>Viết số con cháu lên mặt sau Thẻ Cố Định để gọi được cả khi không có mạng hoặc khi quét mã bằng Zalo.</span>
+                <span style="white-space:nowrap; color:#991b1b;">AN TÂM CHẠM</span>
+              </div>
+            </div>
+
+            <div class="bottom-inserts-row">
+              <div class="secret-card-a6">
+                <div>
+                  <h3>MẬT KHẨU BÍ MẬT NHÀ MÌNH</h3>
+                  <p class="sub">Cất phiếu trong sổ hoặc ngăn tủ riêng, không dán nơi khách vào nhà nhìn thấy. Có người gọi video hay mượn tiền gấp, cứ hỏi đúng câu này!</p>
+                  <div class="secret-field">
+                    <span>1. Câu hỏi bí mật của nhà mình:</span>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                  </div>
+                  <div class="secret-field">
+                    <span>2. Đáp án đúng (chỉ người nhà biết):</span>
+                    <div class="line"></div>
+                  </div>
+                  <div class="secret-field" style="margin-bottom:0;">
+                    <span>3. Số điện thoại thật của Con / Cháu:</span>
+                    <div class="line"></div>
+                  </div>
+                </div>
+                <div style="font-size:7pt; font-weight:700; color:#9e5104; border-top:0.35mm solid #f2cf97; padding-top:2mm;">
+                  Trả lời sai mật khẩu thì tắt máy ngay, không chuyển tiền!
+                </div>
+              </div>
+
+              <div class="box-sleeves-col">
+                <div class="box-sleeve">
+                  <div class="box-sleeve-border"></div>
+                  <h4>AN TÂM CHẠM</h4>
+                  <p>Món quà bình an tặng Ông Bà</p>
+                  <small>Chạm nhẹ 1 giây • Gọi con cháu • Phòng tránh lừa đảo</small>
+                </div>
+                <div class="box-sleeve" style="background:linear-gradient(135deg, #9a3412 0%, #7c2d12 100%);">
+                  <div class="box-sleeve-border"></div>
+                  <h4>AN TÂM CHẠM</h4>
+                  <p>Món quà bình an tặng Ông Bà</p>
+                  <small>Chạm nhẹ 1 giây • Gọi con cháu • Phòng tránh lừa đảo</small>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function buildAllSheets() {
+        const baseUrl = normalizeBase(document.getElementById("base-url-input").value);
+        const modeCount = Number(document.getElementById("pack-mode").value);
+        const wrap = document.getElementById("sheets-wrap");
+
+        const selectedCards =
+          modeCount === 8
+            ? window.ANTAM_DATA.cards.filter((c) => c.core)
+            : window.ANTAM_DATA.cards.slice();
+
+        const pages = [];
+
+        // MỖI BỘ IN 2 TỜ A4 KHÍT: 10 thẻ x 2 mặt = 20 tem = 2 tờ x 10 tem, không thừa ô.
+        // Mỗi hàng: Trái là mặt trước, Phải là mặt sau của cùng một thẻ.
+        const rows = [
+          [renderBrakeFixedFront(baseUrl), renderBrakeFixedBack(), "Thẻ Chạm cố định"],
+          [renderBrakeWalletFront(baseUrl), renderBrakeWalletBack(), "Thẻ Chạm bỏ ví"]
+        ];
+        for (const card of selectedCards) {
+          rows.push([renderPracticeFront(card, baseUrl), renderPracticeBack(card), "Thẻ " + card.id]);
+        }
+        for (let i = 0; i < rows.length; i += 5) {
+          const chunk = rows.slice(i, i + 5);
+          const slots = [];
+          chunk.forEach((r) => slots.push(r[0], r[1]));
+          pages.push({
+            title: `DECAL TỜ ${i / 5 + 1}: ${chunk[0][2]} → ${chunk[chunk.length - 1][2]} • TRÁI: MẶT TRƯỚC | PHẢI: MẶT SAU`,
+            note: "In 1 tờ cho mỗi bộ • Decal cán mờ",
+            slots
+          });
+        }
+
+        let html = pages
+          .map(
+            (pg, idx) => `
+            <section class="a4-page">
+              <div class="sheet-header">
+                <span>${esc(pg.title)}</span>
+                <span>Trang ${idx + 1}/${pages.length + 1} • ${esc(pg.note)}</span>
+              </div>
+              <div class="decal-grid">
+                ${pg.slots.join("")}
+              </div>
+            </section>
+          `
+          )
+          .join("");
+
+        html += renderInsertPage(baseUrl, modeCount);
+        wrap.innerHTML = html;
+      }
+
+      document.getElementById("btn-rebuild").addEventListener("click", buildAllSheets);
+      document.getElementById("pack-mode").addEventListener("change", buildAllSheets);
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+      buildAllSheets();
+    })();
+  </script>
+</body>
+</html>
