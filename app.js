@@ -780,7 +780,7 @@
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
       return window.location.origin + window.location.pathname;
     }
-    return "https://ten-web-cua-ban.netlify.app/";
+    return "https://phanphuongtinhoc3815-arch.github.io/an-tam-cham/";
   }
 
   // Link Thẻ Chạm giống nhau cho mọi gia đình, KHÔNG chứa số điện thoại hay mật khẩu.
